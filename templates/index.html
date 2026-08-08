@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Guia do Mochileiro das Galáxias | Acervo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>DON'T PANIC!</h1>
+        <p>O Guia do Mochileiro das Galáxias — Douglas Adams</p>
+
+        <!-- Navegação entre as Abas -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="alternarAba('livros')">Livros</button>
+            <button class="tab-btn" onclick="alternarAba('personagens')">Personagens</button>
+            <button class="tab-btn" onclick="alternarAba('curiosidades')">Curiosidades</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- ABA 1: LIVROS DA SAGA -->
+        <section id="livros" class="tab-content active">
+            <h2 class="section-title">Os Livros da Saga</h2>
+            <div class="grid-livros">
+                {% for livro in livros %}
+                <article class="card-livro" onclick="abrirModal('{{ livro.imagem }}')">
+                    <img src="{{ livro.imagem }}" alt="Capa de {{ livro.titulo }}">
+                    <div class="card-info">
+                        <h3>{{ livro.titulo }}</h3>
+                        <span class="ano">Lançamento: {{ livro.ano }}</span>
+                        <p>{{ livro.sinopse }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- ABA 2: PERSONAGENS -->
+        <section id="personagens" class="tab-content">
+            <h2 class="section-title">Principais Personagens</h2>
+            <div class="grid-personagens">
+                {% for p in personagens %}
+                <article class="card-personagem">
+                    <div class="img-container">
+                        <img src="{{ p.imagem }}" alt="Foto de {{ p.nome }}" onclick="abrirModal('{{ p.imagem }}')">
+                    </div>
+                    <div class="personagem-info">
+                        <h3>{{ p.nome }}</h3>
+                        <p class="origem"><strong>Origem:</strong> {{ p.origem }}</p>
+                        <p class="personalidade"><strong>Personalidade:</strong> {{ p.personalidade }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- ABA 3: CURIOSIDADES -->
+        <section id="curiosidades" class="tab-content">
+            <h2 class="section-title">Curiosidades Galácticas</h2>
+            <div class="grid-curiosidades">
+                {% for c in curiosidades %}
+                <div class="card-curiosidade">
+                    <h4>{{ c.titulo }}</h4>
+                    <p>{{ c.desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Interativo de Imagem -->
+    <div id="modalImagem" class="modal" onclick="fecharModal()">
+        <span class="fechar-modal">&times;</span>
+        <img class="modal-content" id="imgModal">
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
